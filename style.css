@@ -1,8 +1,8 @@
 body {
-  font-family: Helvetica, "Helvetica Neue", Arial, sans-serif;
+  font-family: Helvetica, Arial, sans-serif;
   font-size: 13px;
   background: #ffffff;
-  color: #333333;
+  color: #000000;
   margin: 8px;
 }
 
@@ -15,18 +15,10 @@ body {
   font-family: "Myriad Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
-#menu .title {
-  color: #000000;
-}
-
 #menu ul {
   list-style-type: none;
-  margin: 4px 0 0 0;
+  margin: 0;
   padding: 0;
-}
-
-#menu li {
-  line-height: 18px;
 }
 
 #menu li a {
@@ -40,7 +32,7 @@ body {
   display: block;
   min-width: 0;
   overflow: hidden;
-  width: 200px;
+  width: clamp(24px, 15vw, 200px);
   margin: 0;
   padding: 0;
 }
@@ -48,15 +40,13 @@ body {
 #content {
   margin-top: 15px;
   float: left;
-  width: 500px;
-  max-width: calc(100% - 16px);
+  width: min(500px, calc(100% - 210px));
 }
 
 #content h1,
 #content h2,
 #content h3 {
   font-family: "Myriad Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  color: #000000;
   margin: 0;
 }
 
@@ -67,32 +57,33 @@ body {
 #content .byline,
 #content .byline a,
 #content .note {
-  font-size: 11px;
-  color: #888888;
-  margin-top: 3px;
+  font-size: 10px;
+  color: #aaaaaa;
 }
 
-#content a,
-#content a:visited {
+#content a {
   color: #0864c7;
 }
 
-/* Optional Patrick Collison bookshelf highlight tiers: <b> for green, <i class="pick"> for light blue */
-#content li b {
+#content a:visited {
+  color: blue;
+}
+
+b {
   font-weight: normal;
 }
 
-#content li b a,
-#content li b a:visited {
+#content b a,
+#content b a:visited {
   color: #3a6e35;
 }
 
-#content li i.pick {
+i.pick {
   font-style: normal;
 }
 
-#content li i.pick a,
-#content li i.pick a:visited {
+#content i.pick a,
+#content i.pick a:visited {
   color: #4982c4;
 }
 
@@ -110,7 +101,7 @@ body {
   text-align: center;
   letter-spacing: 0.35em;
   margin: 1.4em 0;
-  color: #555555;
+  color: #333333;
 }
 
 #content .thanks {
@@ -126,27 +117,18 @@ body {
   color: #777777;
 }
 
-@media (max-width: 880px) {
+@media (max-width: 560px) {
   #left {
     display: none;
   }
 
   #menu {
-    float: none;
-    width: auto;
-    margin: 12px 8px 20px;
-    text-align: left;
-  }
-
-  #menu ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 6px;
+    width: 110px;
+    margin-top: 15px;
+    margin-right: 8px;
   }
 
   #content {
-    float: none;
-    margin: 0 8px 48px;
+    width: calc(100% - 130px);
   }
 }
